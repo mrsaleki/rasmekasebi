@@ -1,0 +1,20 @@
+{
+  "name": "almas-service-cloudflare",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ALMAS Service website and Bale support webhook on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js && node --check src/otp_gateway.js",
+    "db:init": "wrangler d1 execute almas-service-db --remote --file=./schema.sql",
+    "test": "node tests/smoke_worker.mjs && node tests/support_context_link.mjs && node tests/otp_gateway.mjs",
+    "db:migrate:support-context": "wrangler d1 execute almas-service-db --remote --file=./migrations/0003_support_context_link.sql",
+    "db:migrate:otp-gateway": "wrangler d1 execute almas-service-db --remote --file=./migrations/0004_otp_gateway.sql",
+    "db:migrate:license-days-remaining": "wrangler d1 execute almas-service-db --remote --file=./migrations/0005_license_days_remaining.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "type": "module"
+}

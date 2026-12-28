@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "quiet-butterfly-d922",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/v1/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "ALMAS_DB",
+      "database_name": "almas-service-db",
+      "database_id": "cef082d1-df43-4269-8abc-f85b9ce37a4e"
+    }
+  ],
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  },
+  "vars": {
+    "APP_BASE_URL": "https://quiet-butterfly-d922.almas-service.workers.dev",
+    "STAFF_IDS": "1371576068"
+  }
+}
